@@ -1,0 +1,27 @@
+{
+  "name": "items.css",
+  "version": "1.0.0",
+  "description": "Лёгкий CSS-фреймворк для адаптивных интерфейсов",
+  "license": "MIT",
+  "author": "Roman",
+  "repository": "github:rwolfin/items",
+  "style": "dist/items.css",
+  "main": "dist/items.css",
+  "files": [
+    "dist",
+    "css",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.cjs",
+    "prepack": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.51.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
