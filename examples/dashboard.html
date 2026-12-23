@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мастерская — панель проектов</title>
+  <link rel="stylesheet" href="../dist/items.min.css">
+  <style>
+    :root { --container-max-width: 1060px;  }
+    body { background: var(--surface); }
+    header { background: var(--bg); border-bottom: 1px solid var(--border); }
+    h1 { letter-spacing: -.04em; font-size: clamp(1.9rem,4vw,2.7rem); }
+    .metric { font-size: 2.3rem; line-height: 1.2; margin-top: 12px; }
+    .table td:nth-child(2) { white-space: nowrap; }
+    #filter { width: auto; }
+  </style>
+</head>
+<body>
+  <header class="py-20">
+    <div class="container flex items-center justify-between">
+      <strong class="text-lg">◈ Мастерская</strong>
+      <span class="text-sm">Обзор команды</span>
+    </div>
+  </header>
+  <main class="container py-35">
+    <div class="flex flex-wrap gap-15 justify-between items-center mb-25">
+      <h1 class="m-0">Проекты</h1>
+      <button id="add" type="button" class="btn btn-primary">＋ Новый проект</button>
+    </div>
+    <div class="grid gap-15 mb-25">
+      <div class="card card-body col-md-4">Всего проектов<strong class="block metric" id="total">4</strong></div>
+      <div class="card card-body col-md-4">В работе<strong class="block metric" id="active">2</strong></div>
+      <div class="card card-body col-md-4">Завершено<strong class="block metric" id="done">2</strong></div>
+    </div>
+    <section class="card">
+      <div class="card-header flex flex-wrap items-center justify-between gap-10">
+        <h2 class="text-lg m-0">Список проектов</h2>
+        <select id="filter" class="select text-sm" aria-label="Фильтр по статусу">
+          <option value="all">Все статусы</option>
+          <option value="active">В работе</option>
+          <option value="done">Завершено</option>
+        </select>
+      </div>
+      <div class="table-wrap p-10" tabindex="0" role="region" aria-label="Проекты">
+        <table class="table">
+          <thead><tr><th>Название</th><th>Статус</th><th>Действие</th></tr></thead>
+          <tbody id="projects"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="text-center text-muted" hidden>Нет проектов с таким статусом.</p>
+    </section>
+    <p class="help" id="storage" role="status">Изменения сохраняются только в этом браузере.</p>
+    <dialog class="modal" aria-labelledby="create-title">
+      <form method="dialog">
+        <h2 class="mt-0" id="create-title">Новый проект</h2>
+        <label class="field mb-20">Название<input class="input" required maxlength="60" pattern=".*\S.*" autofocus></label>
+        <div class="flex gap-10 flex-wrap justify-end">
+          <button type="button" class="btn" id="cancel">Отмена</button>
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <script>
+    const get = id => document.getElementById(id);
+    const dialog = document.querySelector('dialog');
+    const storageKey = 'items-dashboard-v1';
+    let projects = [
+      {name:'Сайт студии', done:false}, {name:'Мобильная версия', done:false},
+      {name:'Логотип', done:true}, {name:'Палитра', done:true}
+    ];
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved) && saved.every(p => p && typeof p.name === 'string' && typeof p.done === 'boolean')) projects = saved;
+    } catch { get('storage').textContent = 'Хранилище браузера недоступно.'; }
+    function render() {
+      const done = projects.filter(p => p.done).length;
+      get('total').textContent = projects.length;
+      get('done').textContent = done;
+      get('active').textContent = projects.length - done;
+      const body = get('projects');
+      body.replaceChildren();
+      for (const project of projects) {
+        const status = project.done ? 'done' : 'active';
+        if (!['all',status].includes(get('filter').value)) continue;
+        const row = body.insertRow();
+        row.insertCell().textContent = project.name;
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + (project.done ? 'badge-success' : 'badge-warning');
+        badge.textContent = project.done ? 'Завершено' : 'В работе';
+        row.insertCell().append(badge);
+        const button = document.createElement('button');
+        button.className = 'btn btn-sm';
+        button.textContent = project.done ? 'Вернуть' : 'Завершить';
+        button.setAttribute('aria-label', button.textContent + ' — ' + project.name);
+        button.onclick = () => { project.done = !project.done; save(); };
+        row.insertCell().append(button);
+      }
+      get('empty').hidden = body.rows.length > 0;
+    }
+    function save() {
+      try { localStorage.setItem(storageKey,JSON.stringify(projects)); }
+      catch { get('storage').textContent = 'Изменения доступны до перезагрузки страницы.'; }
+      render();
+    }
+    get('filter').onchange = render;
+    get('add').onclick = () => dialog.showModal();
+    get('cancel').onclick = () => dialog.close();
+    dialog.querySelector('form').onsubmit = event => {
+      const input = dialog.querySelector('input');
+      projects.unshift({name:input.value.trim(),done:false});
+      event.currentTarget.reset();
+      get('filter').value = 'all';
+      save();
+    };
+    render();
+  </script>
+</body>
+</html>
