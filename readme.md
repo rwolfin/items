@@ -126,6 +126,37 @@
 - [Панель проектов](examples/dashboard.html) с фильтрацией и локальным сохранением данных в браузере.
 - [ZIP с двумя примерами и CSS](docs/items-starter.zip). Распакуйте архив с сохранением структуры каталогов.
 
+## Структура проекта
+
+```css
+items/
+├── assets/
+│   └── logo.svg
+├── src/
+│   ├── base.css
+│   ├── variables.css
+│   ├── grid.css
+│   ├── flex.css
+│   ├── spacing.css
+│   ├── typography.css
+│   ├── buttons.css
+│   ├── forms.css
+│   ├── cards.css
+│   ├── navbar.css
+│   ├── utilities.css
+│   └── themes.css
+├── dist/
+│   ├── items.css
+│   └── items.min.css
+├── docs/
+├── examples/
+├── index.html
+├── README.md
+├── CHANGELOG.md
+├── LICENSE
+└── package.json
+```
+
 ## Разработка
 
 Исходники находятся в `src/`. Меняйте их и генераторы в `scripts/build.mjs`, затем пересоберите файлы. Сборка требует Node.js 20 или новее. Для проверки в браузере нужны Playwright и Chrome.
