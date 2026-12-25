@@ -1,0 +1,28 @@
+:root {
+  --container-max-width: 1500px;
+  --container-padding: 20px;
+  --grid-gap-default: 15px;
+  --menu-padding: 15px;
+  --radius: 4px;
+  --transition: .14s ease;
+  --bg: #fff;
+  --surface: #F6F8FA;
+  --text: #333;
+  --muted: #606060;
+  --border: #ddd;
+  --control-border: #c8c8c8;
+  --button-top: #fff;
+  --button-bottom: #e3e3e3;
+  --button-glow: #ffffffa6;
+  --primary: var(--surface);
+  --success: var(--surface);
+  --warning: var(--surface);
+  --danger: var(--surface);
+  --accent: var(--text);
+  --color-text: var(--text);
+  --color-background: var(--bg);
+  --border-color: var(--border);
+  color-scheme: light;
+  accent-color: var(--text);
+}
+::selection { color: var(--bg); background: var(--text); }

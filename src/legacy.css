@@ -1,0 +1,15 @@
+/* Legacy .row keeps the original 16-column scale. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-inline: calc(-1 * var(--grid-gap-default));
+  --gap: 0px;
+}
+.row > :where([class^="col-"], [class*=" col-"]) {
+  min-width: 0;
+  width: calc((100% + var(--gap)) * var(--legacy-span, 16) / 16 - var(--gap));
+  padding-inline: var(--grid-gap-default);
+  overflow-wrap: anywhere;
+}
+.flex > :where([class^="col-flex-"], [class*=" col-flex-"]) { padding-inline: var(--grid-gap-default); }

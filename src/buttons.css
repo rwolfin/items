@@ -1,0 +1,34 @@
+/* Legacy button names deliberately share the same neutral finish. */
+.btn, .btn-primary, .btn-all, .btn-success, .btn-green,
+.btn-danger, .btn-red, .btn-read, .btn-warning, .btn-light,
+.btn-dark, .btn-link, .btn-outline, .pagination > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: linear-gradient(var(--button-top),var(--surface) 30%,var(--button-bottom));
+  box-shadow: inset 0 1px var(--button-glow), 0 1px 2px #0000000a;
+  color: var(--color-text);
+  font: normal .875rem/1.43 Arial, sans-serif;
+  text-shadow: 0 1px var(--button-glow);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.btn-sm { font-size: .8125rem; min-height: 30px; padding: 4px 9px; }
+.btn-lg { font-size: 1rem; min-height: 40px; padding: 8px 16px; }
+.btn:hover:not(:disabled), .pagination a:hover {
+  border-color: var(--muted);
+  box-shadow: inset 0 0 0 20px #00000008;
+}
+.btn:active:not(:disabled), .btn[aria-pressed=true], .pagination [aria-current=page] {
+  background: linear-gradient(var(--button-bottom),var(--surface));
+  box-shadow: inset 0 1px 3px #00000025;
+}
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

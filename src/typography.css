@@ -1,0 +1,10 @@
+:where(h1,h2,h3,h4,h5,h6) { line-height: 1.2; text-wrap: balance; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-bold { font-weight: 700; }
+.text-muted { color: var(--muted); }
+.text-sm { font-size: .875rem; }
+.text-lg { font-size: 1.25rem; }
+.text-primary { color: var(--accent); }
+.lead { font-size: clamp(1.05rem,2vw,1.3rem); color: var(--muted); }

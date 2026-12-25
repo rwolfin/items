@@ -1,0 +1,20 @@
+[data-theme="dark"] {
+  --bg: #1c1c1c;
+  --surface: #282828;
+  --text: #eee;
+  --muted: #bbb;
+  --border: #444;
+  --control-border: #616161;
+  --button-top: #474747;
+  --button-bottom: #303030;
+  --button-glow: #ffffff12;
+  --primary: var(--surface);
+  --success: var(--surface);
+  --warning: var(--surface);
+  --danger: var(--surface);
+  --accent: var(--text);
+  --color-text: var(--text);
+  --color-background: var(--bg);
+  --border-color: var(--border);
+  color-scheme: dark;
+}

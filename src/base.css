@@ -1,0 +1,21 @@
+*, *::before, *::after { box-sizing: border-box; }
+:where(body) {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 1rem/1.5 Arial, sans-serif;
+}
+:where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(img, video) { max-width: 100%; height: auto; }
+:where(a) { color: var(--accent); text-underline-offset: .18em; }
+:where(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  padding-inline: var(--container-padding);
+  margin-inline: auto;
+}
+[hidden], .hidden { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition: 0s; }
+}

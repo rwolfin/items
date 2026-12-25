@@ -1,0 +1,20 @@
+.flex { display: flex; --gap: 0px; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-column { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.flex-1 { flex: 1 1 0%; min-width: 0; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.items-stretch { align-items: stretch; }
+.justify-center { justify-content: center; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.flex > :where([class^="col-flex-"], [class*=" col-flex-"]),
+.row > :where([class^="col-flex-"], [class*=" col-flex-"]) {
+  flex: 0 0 calc((100% + var(--gap, 0px)) * var(--flex-span, 12) / 12 - var(--gap, 0px));
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
