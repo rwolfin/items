@@ -1,0 +1,8 @@
+/* Syntax colors apply only to HTML samples in the documentation. */
+.snippet pre code .tag { color: #0756ad; }
+.snippet pre code .attr { color: #a13818; }
+.snippet pre code .val { color: #087343; }
+
+[data-theme="dark"] .snippet pre code .tag { color: #88c7ff; }
+[data-theme="dark"] .snippet pre code .attr { color: #ffad86; }
+[data-theme="dark"] .snippet pre code .val { color: #91dfaf; }
