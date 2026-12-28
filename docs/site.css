@@ -13,7 +13,7 @@ a { text-decoration: none; }
 .bar, .brand, .actions, .tabs, .icon-link, .tabs a, .side a, .switch button, .snippet-head, .copy, .end, .template .card-body { display: flex; align-items: center; }
 .bar { height: var(--bar); }
 .brand { gap: 9px; color: var(--text); font-size: 26px; font-weight: 780; letter-spacing: -1.35px; line-height: 1; }
-.brand b, .hero h1 span { color: var(--accent); }
+.brand b { color: var(--accent); }
 .tabs { height: 100%; gap: 29px; margin-left: clamp(45px,7vw,110px); font-weight: 600; font-size: 15px; }
 .tabs a { height: 100%; color: var(--muted); position: relative; }
 .tabs a[aria-current]::after { content: ''; position: absolute; bottom: -1px; inset-inline: 0; height: 2px; background: var(--accent); }
@@ -39,12 +39,44 @@ aside { border-right: 1px solid var(--border); min-width: 0; }
 .group { padding: 0 12px; margin: 26px 0 10px; text-transform: uppercase; font-weight: 700; font-size: 11.5px; letter-spacing: 1.1px; color: var(--muted); }
 .group:first-child { margin-top: 0; }
 main { min-width: 0; }
-.hero { padding-block: 30px 34px; }
 h1, h2 { margin: 0; font-weight: 600; }
-.hero h1 { font-size: 32px; letter-spacing: -.035em; }
-.hero small { font-size: 13px; font-weight: 400; vertical-align: middle; color: var(--muted); letter-spacing: 0; }
-.hero p { margin: 8px 0 0; color: var(--muted); }
-.hero p a, .part p a, .end a { text-decoration: underline; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  min-height: clamp(355px,29vw,425px);
+  padding-block: 36px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0 4px 45%;
+  z-index: -1;
+  background: radial-gradient(var(--line) 1px, transparent 1px) center / 16px 16px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.hero img { width: 100%; height: auto; }
+.hero h1 { font-size: clamp(52px,5.25vw,78px); font-weight: 720; line-height: 1.1; letter-spacing: -.062em; }
+.hero h1 span { color: var(--muted); }
+.hero small {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 5px 10px;
+  margin: 0 0 .6em 15px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.hero p { font-size: clamp(17px,1.35vw,20px); max-width: 450px; line-height: 1.6; margin: 19px 0 27px; color: var(--muted); }
+.hero .btn { font-size: 15px; min-height: 46px; padding-inline: 18px; gap: 10px; }
+.part p a, .end a { text-decoration: underline; }
 #players { min-width: 0; }
 #players table { min-width: 610px; }
 #players td { overflow-wrap: anywhere; }
@@ -98,9 +130,12 @@ summary { cursor: pointer; }
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 200px minmax(0,1fr); column-gap: 32px; }
   .side { padding-right: 14px; }
+  .hero { grid-template-columns: 60% 40%; }
+  .hero .btn { padding-inline: 12px; font-size: 14px; }
 }
 @media (max-width: 900px) {
   :root { --bar: 64px; }
+  .hero { min-height: 310px; }
   .layout { display: block; }
   aside { border: 0; border-bottom: 1px solid var(--border); }
   #contents { position: static; }
@@ -109,6 +144,12 @@ summary { cursor: pointer; }
   .tabs { margin-left: 28px; gap: 16px; font-size: .875rem; }
 }
 @media (max-width: 740px) {
+  .hero { padding: 32px 0 28px; display: block; }
+  .hero img { display: block; width: min(74%,290px); margin: 18px auto -10px; }
+  .hero::before { inset: 45% 0 0; }
+  .hero p { margin: 14px 0 19px; font-size: 16px; }
+  .hero h1 { font-size: 48px; }
+  .hero small { font-size: 11px; margin-left: 10px; }
   .frame { padding-inline: 20px; }
   .tabs, .git, .download span { display: none; }
   .actions { gap: 2px; }
@@ -122,6 +163,8 @@ summary { cursor: pointer; }
   .preview .field { width: 100%; }
 }
 @media (max-width: 380px) {
+  .hero .btn { padding-inline: 9px; font-size: 13px; gap: 5px; }
+  .hero h1 { font-size: 42px; }
   .frame { padding-inline: 14px; }
   .download .icon { display: none; }
 }
@@ -132,7 +175,6 @@ summary { cursor: pointer; }
   #players .table-toolbar { margin-bottom: 12px; }
   .pager { gap: 4px; }
   .pager .btn { width: 29px; }
-  .hero { padding-block: 20px; }
 }
 
 .player-detail { display: none; }
